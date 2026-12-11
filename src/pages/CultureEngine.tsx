@@ -656,8 +656,8 @@ const CultureEngine = () => {
               <span className="rs-num">+20%</span>
               <span className="rs-label">Store satisfaction</span>
               <span className="rs-desc">
-                On average the month after the plan rolled out, and 60% in the
-                best store.
+                On average the month after the plan rolled out. The biggest
+                jump was 60%.
               </span>
             </div>
             <div className="result-stat">

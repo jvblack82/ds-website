@@ -320,7 +320,7 @@ def build():
         width=CW - 130,
     )
 
-    p.rule(gap_before=14, gap_after=10)
+    p.rule(gap_before=10, gap_after=6)
 
     # 05 THE OPERATOR
     p.snum("05 / The operator")
@@ -329,7 +329,7 @@ def build():
 
     creds = [
         ("Pizza 4P's", "Culture & Ops Excellence Director",
-         "Built Culture and L&D from zero across 37 locations, 4 countries, 3,700 people. eNPS up 18 points, store satisfaction up 20% on average (60% in the best store)."),
+         "Built Culture and L&D from zero across 37 locations, 4 countries, 3,700 people. eNPS up 18 points, store satisfaction up 20% on average (the biggest jump was 60%)."),
         ("Seller Candy", "Interim COO",
          "Built the operational foundation through 10x team growth and 6x revenue."),
         ("Christina's", "Operations Team Leader",

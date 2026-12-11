@@ -676,7 +676,7 @@ const AIMaestro = () => {
                   Built Culture and L&amp;D from zero across 37 locations, 4
                   countries, 3,700 people. 260+ SOPs into one backbone. eNPS
                   up 18 points, store satisfaction up 20% on average the month
-                  after rollout (60% in the best store).
+                  after rollout, and the biggest jump was 60%.
                 </p>
               </li>
               <li className="aim-cred">

@@ -1,4 +1,12 @@
 """
+RETIRED 15 Dec 2026. The culture brief PDFs are now printed from the HTML
+pages in scripts/culture-brief/ (see the README there). Running this would
+overwrite the current PDF with the old August layout, so it exits.
+"""
+import sys
+sys.exit("Retired: see scripts/culture-brief/README.md")
+
+"""
 Generates public/Dreamscope_Brief_Culture.pdf, the paper version of
 /brief/culture.
 

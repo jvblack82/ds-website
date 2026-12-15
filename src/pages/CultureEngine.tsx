@@ -4,6 +4,8 @@ import workshopLive from "@/assets/ce-workshop-live.jpg";
 import stageTalk from "@/assets/ce-stage-culture-talk.jpg";
 import { usePageMeta } from "@/hooks/usePageMeta";
 import VoiceLoop from "@/components/VoiceLoop";
+import EnpsWhy from "@/components/EnpsWhy";
+import { FRAMEWORK_PHASES } from "@/data/framework";
 
 const css = `
   :root {
@@ -131,6 +133,8 @@ const css = `
   }
 
   .problem { background: var(--warm-white); }
+  .enps-section { background: var(--cream); }
+  .enps-section .section-subtitle { max-width: 720px; }
   .problem-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -340,6 +344,12 @@ const css = `
     margin-top: 1rem;
     font-weight: 500;
   }
+  .phases.phases-4 { grid-template-columns: repeat(4, 1fr); gap: 1.2rem; }
+  .phases-4 .phase { padding: 1.5rem; }
+  .engagement a { color: var(--teal-light); text-decoration: none; font-weight: 600; }
+  @media (max-width: 1100px) and (min-width: 901px) {
+    .phases.phases-4 { grid-template-columns: repeat(2, 1fr); }
+  }
 
   .fit { background: var(--accent-bg); }
   .fit-tags {
@@ -444,7 +454,7 @@ const css = `
     .approach-grid { grid-template-columns: 1fr; }
     .approach-media { aspect-ratio: 3 / 2; }
     .deliverables-grid { grid-template-columns: 1fr; }
-    .phases { grid-template-columns: 1fr; }
+    .phases, .phases.phases-4 { grid-template-columns: 1fr; }
   }
   @media (max-width: 600px) {
     .stats-grid { grid-template-columns: 1fr; gap: 1.5rem; }
@@ -578,6 +588,19 @@ const CultureEngine = () => {
               </div>
             </div>
           </div>
+        </div>
+      </section>
+
+      {/* THE ONE QUESTION (eNPS) */}
+      <section className="enps-section ds-section" id="enps">
+        <div className="section-inner">
+          <div className="section-label">The One Question</div>
+          <h2 className="section-title">Would you recommend working here?</h2>
+          <p className="section-subtitle">
+            The quarterly survey is built on the eNPS. It looks simple. It is
+            the deepest question you can ask your people.
+          </p>
+          <EnpsWhy accent="#0C7C8A" accentText="#0A6672" steps />
         </div>
       </section>
 
@@ -766,45 +789,25 @@ const CultureEngine = () => {
         <div className="section-inner">
           <div className="section-label">The Engagement</div>
           <h2 className="section-title">
-            Three phases. Eight weeks to first insights.
+            Four phases. Find out first.
           </h2>
           <p className="section-subtitle">
-            A structured process that turns raw data into an operational
-            playbook.
+            The Voice Engine runs in Discover, and every quarter after. Run all
+            four phases as one engagement, or any single phase on its own.
           </p>
-          <div className="phases">
-            <div className="phase">
-              <div className="phase-label">Phase 1</div>
-              <h3>Discovery</h3>
-              <p>
-                Survey deployment across your organization. 20–40 leadership
-                interviews. Focus groups with frontline staff. Strategic context
-                collection. Your goals, values, and priorities.
-              </p>
-              <div className="phase-timeline">Weeks 1–4</div>
-            </div>
-            <div className="phase">
-              <div className="phase-label">Phase 2</div>
-              <h3>Analysis</h3>
-              <p>
-                AI-powered classification against the research-backed Dreamscope Factors. Leader
-                scoring with evidence chains. Convergent analysis across all
-                three data sources. Full report delivery and action plan
-                workshop.
-              </p>
-              <div className="phase-timeline">Weeks 4–8</div>
-            </div>
-            <div className="phase">
-              <div className="phase-label">Phase 3</div>
-              <h3>Activation</h3>
-              <p>
-                Implementation support alongside your team. A quarterly survey
-                plus deep-dive questions. AI knowledge base always-on. We don't
-                hand you a report and walk away. We help you make it real.
-              </p>
-              <div className="phase-timeline">Ongoing</div>
-            </div>
+          <div className="phases phases-4">
+            {FRAMEWORK_PHASES.map((phase) => (
+              <div className="phase" key={phase.id}>
+                <div className="phase-label">Phase {phase.num}</div>
+                <h3>{phase.name}</h3>
+                <p>{phase.promise}</p>
+                <div className="phase-timeline">You get: {phase.youGet}</div>
+              </div>
+            ))}
           </div>
+          <p className="section-subtitle" style={{ marginTop: "1.5rem" }}>
+            <Link to="/culture#framework">See each phase in detail →</Link>
+          </p>
         </div>
       </section>
 

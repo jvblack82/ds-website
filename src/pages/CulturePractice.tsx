@@ -6,6 +6,7 @@ import inspirePhoto from "@/assets/culture-inspire.jpg";
 import buildPhoto from "@/assets/culture-build.jpg";
 import implementPhoto from "@/assets/culture-implement.jpg";
 import FrameworkMap from "@/components/FrameworkMap";
+import BigPicture from "@/components/BigPicture";
 import { COMPANY_LOGOS } from "@/data/companyLogos";
 import { usePageMeta } from "@/hooks/usePageMeta";
 
@@ -116,6 +117,9 @@ const css = `
 
   /* FRAMEWORK (the map styles itself: src/components/FrameworkMap.tsx) */
   .cp-framework { background: var(--warm-white); border-top: 1px solid var(--sand); }
+  .cp-bigpic { background: var(--cream); border-top: 1px solid var(--sand); }
+  .cp-bigpic-lead { font-size: 1.08rem; line-height: 1.8; max-width: 720px; margin: 0; }
+  .cp-bigpic-lead strong { color: var(--dark); }
   .cp-framework-cta { margin-top: 2.6rem; }
 
   /* PHOTOS (one row after the framework, swipeable on a phone) */
@@ -331,6 +335,28 @@ const CulturePractice = () => {
               Culture is behavior. Everything else is just a nice idea.
             </div>
           </div>
+        </div>
+      </section>
+
+      {/* D2 - THE BIG PICTURE: the premise says why, this says what gets
+          built, the framework map says how. */}
+      <section className="cp-section cp-bigpic" id="big-picture">
+        <div className="cp-wrap">
+          <div className="cp-label">The big picture</div>
+          <h2 className="cp-title">
+            Design the behaviors that deliver the customer experience.
+          </h2>
+          <p className="cp-bigpic-lead">
+            Everyone agrees on the end of the line: happy, loyal customers. Work
+            backwards from there. Loyalty comes from the experience. The
+            experience comes from how your people behave. Behavior comes from
+            the systems around them, every week.{" "}
+            <strong>
+              The behaviors in the middle are the step most plans skip. That's
+              the step I design.
+            </strong>
+          </p>
+          <BigPicture accent="#0C7C8A" accentText="#0A6672" />
         </div>
       </section>
 

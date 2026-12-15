@@ -32,7 +32,8 @@ const ENGINE: Box = { x: 384, y: 140, w: 240, h: 160 };
 const BEFORE: Box = { x: 384, y: 92, w: 240, h: 36 };
 const NOW: Box = { x: 384, y: 312, w: 240, h: 48 };
 const OUTPUTS = [
-  { name: "What matters most", note: "20 indicators of workplace satisfaction, ranked", box: { x: 704, y: 80, w: 220, h: 100 } },
+  // Joe, 15 Dec 2026: the brand name, with what it measures in small print
+  { name: "What matters most", note: "The 20 Dreamscope Factors", small: "of workplace satisfaction, ranked", box: { x: 704, y: 65, w: 220, h: 130 } },
   { name: "The To Do list", note: "fixes your own people suggested", box: { x: 704, y: 260, w: 220, h: 100 } },
 ];
 const ACTION: Box = { x: 964, y: 260, w: 116, h: 100 };
@@ -111,6 +112,7 @@ const css = `
   }
   .vl-out strong { font-size: 1rem; line-height: 1.3; }
   .vl-out span { display: block; margin-top: 0.25rem; font-size: 0.85rem; line-height: 1.4; color: var(--vl-muted); }
+  .vl-out .vl-small { margin-top: 0.1rem; font-size: 0.78rem; line-height: 1.35; font-style: italic; }
   .vl-action {
     margin: 0; background: var(--vl-gold); color: var(--vl-dark); border-radius: 12px;
     padding: 0.85rem 0.9rem; text-align: center; font-size: 1rem; line-height: 1.35;
@@ -160,6 +162,7 @@ const css = `
     .vl-out { padding: 0 1.4cqw; border-radius: 1.1cqw; }
     .vl-out strong { font-size: 1.73cqw; }
     .vl-out span { font-size: max(0.78rem, 1.32cqw); margin-top: 0.4cqw; }
+    .vl-out .vl-small { font-size: max(0.72rem, 1.14cqw); margin-top: 0.15cqw; }
     .vl-action { padding: 0 0.8cqw; border-radius: 1.1cqw; font-size: 1.64cqw; line-height: 1.3; }
     .vl-loop { background: var(--vl-bg); font-size: max(0.9rem, 1.64cqw); white-space: nowrap; }
   }
@@ -322,6 +325,7 @@ const VoiceLoop = () => {
                 <li key={o.name} className="vl-node vl-out vl-anim" style={pos(o.box, 2.25)}>
                   <strong>{o.name}</strong>
                   <span>{o.note}</span>
+                  {o.small && <span className="vl-small">{o.small}</span>}
                 </li>
               ))}
             </ul>

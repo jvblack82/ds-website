@@ -57,7 +57,7 @@ const css = `
     .bpx-op { flex: 0 0 auto; padding: 0.35rem 0; transform: rotate(90deg); }
     .bpx-op.eq { transform: none; }
     .bpx-card .tag { display: block; font-size: 0.7rem; font-weight: 700; letter-spacing: 1.4px; text-transform: uppercase; color: var(--bpx-accent-text); margin-bottom: 0.4rem; }
-    .bpx-card.goal .tag { color: rgba(255,255,255,0.85); }
+    .bpx-card.goal .tag { color: #fff; }
     .bpx-under, .bpx-labels { display: none; }
   }
 `;

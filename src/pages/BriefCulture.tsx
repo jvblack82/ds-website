@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { Link } from "react-router-dom";
 import { usePageMeta } from "@/hooks/usePageMeta";
-import { FRAMEWORK_PHASES, FRAMEWORK_PLACES } from "@/data/framework";
+import { FRAMEWORK_PHASES, FRAMEWORK_PLACES, type FrameworkPhaseId } from "@/data/framework";
 import BigPicture from "@/components/BigPicture";
 import EnpsWhy from "@/components/EnpsWhy";
 
@@ -93,7 +93,7 @@ const css = `
   .brc-cta-links a { color: var(--brc-caramel); text-decoration: none; }
 
   .brc-tile .ln { font-size: 0.86rem; color: var(--brc-dark); margin: 0 0 0.55rem; line-height: 1.45; }
-  .brc-tile .yg { font-size: 0.82rem; color: var(--brc-muted); margin: auto 0 0; padding-top: 0.55rem; border-top: 1px solid var(--brc-line); line-height: 1.45; }
+  .brc-tile .yg { font-size: 0.82rem; color: var(--brc-body); margin: auto 0 0; padding-top: 0.55rem; border-top: 1px solid var(--brc-line); line-height: 1.45; }
   .brc-tile .yg b { color: var(--brc-body); font-weight: 600; }
   .brc-chips { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1.3rem 0 1.2rem; padding: 0; list-style: none; }
   .brc-chips li { border: 1.5px solid var(--brc-caramel); border-radius: 999px; padding: 0.35rem 0.95rem; font-size: 0.9rem; font-weight: 600; color: var(--brc-dark); background: var(--brc-white); }
@@ -115,7 +115,7 @@ const css = `
 
 // One line per phase on what happens in it (the "You get" lines come from
 // the framework data). Same wording as the culture brief PDFs.
-const PHASE_LINES: Record<string, string> = {
+const PHASE_LINES: Record<FrameworkPhaseId, string> = {
   discover: "Interviews, focus groups and a quarterly survey, read by AI.",
   inspire: "See what culture really is, and why it matters.",
   build: "Build what isn't there. Fix what doesn't fit.",
@@ -221,8 +221,9 @@ const BriefCulture = () => {
           </p>
           <div className="brc-grid4">
             {/* Names and "You get" lines come from the framework data, and each
-                tile opens its phase on the /culture map; the PDF generator
-                keeps its own copy of these four tiles. */}
+                tile opens its phase on the /culture map. The culture brief PDFs
+                (scripts/culture-brief/*.html) keep their own copy of these
+                four tiles and of PHASE_LINES. */}
             {FRAMEWORK_PHASES.map((phase) => (
               <Link
                 to={`/culture#${phase.id}`}
@@ -256,10 +257,10 @@ const BriefCulture = () => {
           </p>
           <div className="brc-stats">
             <div className="brc-stat">
-              <span className="n">5 of 7</span>
+              <span className="n">5 for 5</span>
               <span className="l">
-                leadership departures flagged before they happened, validated in
-                a blind retrospective
+                flight-risk flags validated in a blind retrospective, all 5
+                among the 7 real departures
               </span>
             </div>
             <div className="brc-stat">

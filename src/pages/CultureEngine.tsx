@@ -600,7 +600,7 @@ const CultureEngine = () => {
             The quarterly survey is built on the eNPS. It looks simple. It is
             the deepest question you can ask your people.
           </p>
-          <EnpsWhy accent="#0C7C8A" accentText="#0A6672" steps />
+          <EnpsWhy accent="#0C7C8A" accentText="#0A6672" accentOnDark="#5BC0CC" steps />
         </div>
       </section>
 

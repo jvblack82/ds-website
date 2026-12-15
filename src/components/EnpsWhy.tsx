@@ -6,12 +6,15 @@ import { useEffect, type CSSProperties } from "react";
 // is in the culture brief PDFs. Used on /brief/culture and /culture-engine.
 //
 // Self-contained: its own styles under .enx-. `accent` is the host page's
-// brand color; `accentText` a darker shade for small text. `steps` adds the
-// five quarterly steps (the long form, for /culture-engine).
+// brand color; `accentText` a darker shade for small text on white;
+// `accentOnDark` a lighter one for the dark question card (defaults to
+// `accent`). `steps` adds the five quarterly steps (the long form, for
+// /culture-engine) and shortens the closing band, since the steps already
+// carry the factors and the To Do list.
 
 const STEPS = [
   { t: "Ask the question", s: "Plus 1 to 3 deep-dive questions" },
-  { t: "What matters most", s: "The 20 Dreamscope Factors, ranked, by branch and team" },
+  { t: "What matters most", s: "The Dreamscope Factors, ranked, by branch and team" },
   { t: "The To Do list", s: "Fixes your own people suggested" },
   { t: "Action, mapped to goals", s: "Managers act on their own team's data" },
   { t: "Repeat, and see what moved", s: "" },
@@ -20,14 +23,14 @@ const STEPS = [
 const css = `
   .enx { --enx-dark: #1E2B3A; --enx-line: #E7DECF; margin-top: 2rem; }
   .enx-q { background: var(--enx-dark); border-radius: 12px; padding: 1.4rem 1.6rem; color: rgba(255,255,255,0.8); }
-  .enx-q .tg { font-size: 0.72rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--enx-accent); }
+  .enx-q .tg { font-size: 0.72rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--enx-accent-dark); }
   .enx-q .q { font-family: 'DM Serif Display', serif; font-size: clamp(1.35rem, 3vw, 1.8rem); line-height: 1.22; color: #fff; margin: 0.4rem 0 0.5rem; }
   .enx-q .sc { font-size: 0.98rem; line-height: 1.55; margin: 0; }
   .enx-q .sc b { color: #fff; font-weight: 600; }
   .enx-vs { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1rem; }
   .enx-v { background: #fff; border: 1px solid var(--enx-line); border-radius: 12px; padding: 1.1rem 1.2rem; }
   .enx-v.work { border-color: var(--enx-accent); }
-  .enx-v .tg { font-size: 0.72rem; font-weight: 700; letter-spacing: 1.6px; text-transform: uppercase; color: #8A7E70; }
+  .enx-v .tg { font-size: 0.72rem; font-weight: 700; letter-spacing: 1.6px; text-transform: uppercase; color: #6E6357; }
   .enx-v.work .tg { color: var(--enx-accent-text); }
   .enx-v .q { font-weight: 600; color: var(--enx-dark); margin: 0.4rem 0 0.3rem; font-size: 1rem; }
   .enx-v .b { font-size: 0.92rem; line-height: 1.5; margin: 0; }
@@ -48,10 +51,12 @@ const css = `
 type Props = {
   accent: string;
   accentText: string;
+  /** Accent for text on the dark question card; defaults to `accent`. */
+  accentOnDark?: string;
   steps?: boolean;
 };
 
-const EnpsWhy = ({ accent, accentText, steps = false }: Props) => {
+const EnpsWhy = ({ accent, accentText, accentOnDark, steps = false }: Props) => {
   useEffect(() => {
     const style = document.createElement("style");
     style.textContent = css;
@@ -61,7 +66,7 @@ const EnpsWhy = ({ accent, accentText, steps = false }: Props) => {
     };
   }, []);
 
-  const vars = { "--enx-accent": accent, "--enx-accent-text": accentText } as CSSProperties;
+  const vars = { "--enx-accent": accent, "--enx-accent-text": accentText, "--enx-accent-dark": accentOnDark ?? accent } as CSSProperties;
 
   return (
     <div className="enx" style={vars}>

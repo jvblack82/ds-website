@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { usePageMeta } from "@/hooks/usePageMeta";
 
 /**
- * The chooser at /brief. Both briefs are 90-second single-argument reads, so
+ * The chooser at /brief. Both briefs are short single-argument reads, so
  * rather than merge them this page does the sorting and hands the reader the
  * right one in a single tap.
  *
@@ -126,7 +126,7 @@ const BriefHub = () => {
   usePageMeta({
     title: "The Dreamscope Brief",
     description:
-      "Two practices, two 90-second reads. Culture and operations for growing companies, and AI Maestro, where expert work gets trained into AI.",
+      "Two practices, two short reads. Culture and operations for growing companies, and AI Maestro, where expert work gets trained into AI.",
     noindex: true,
   });
 
@@ -150,7 +150,7 @@ const BriefHub = () => {
           </h1>
           <p className="brh-sub">
             Two practices come out of that. Pick the one you came for. Each is a
-            90-second read.
+            short read.
           </p>
         </div>
       </header>
@@ -169,15 +169,15 @@ const BriefHub = () => {
                 For companies growing faster than their systems can handle
               </li>
               <li>
-                <strong>5 of 7</strong> leadership departures flagged before
-                they happened
+                <strong>5 for 5</strong> flight-risk flags, all among the 7
+                real departures
               </li>
               <li>
                 <strong>18 points</strong> of eNPS at a 3,700-person company
               </li>
             </ul>
             <span className="brh-go">Read the culture brief →</span>
-            <span className="brh-time">90-second read</span>
+            <span className="brh-time">2-minute read</span>
           </Link>
 
           <Link className="brh-card" to="/brief/ai">

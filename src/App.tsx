@@ -19,7 +19,7 @@ const Workshops = lazy(() => import("./pages/Workshops"));
 // dropdown item, the six "Start your pre-work" CTAs on Workshops.tsx, and the sitemap entry.
 const CultureCheck = lazy(() => import("./pages/CultureCheck"));
 const WebsiteRebuild = lazy(() => import("./pages/WebsiteRebuild"));
-// The Brief is a pair of 90-second single-argument reads, not one long doc.
+// The Brief is a pair of short single-argument reads, not one long doc.
 // /brief is the chooser; it used to be the AI Maestro brief, which now lives at
 // /brief/ai, so older links land on the hub one tap from where they were.
 const BriefHub = lazy(() => import("./pages/BriefHub"));

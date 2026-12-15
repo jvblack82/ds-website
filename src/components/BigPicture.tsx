@@ -40,7 +40,7 @@ const css = `
   .bpx-card .s { font-size: 0.88rem; line-height: 1.45; margin: 0.8rem 0 0; padding-top: 0.7rem; border-top: 1px solid var(--bpx-line); }
   .bpx-card .s b { color: var(--bpx-dark); font-weight: 600; }
   .bpx-card .tag { display: none; }
-  .bpx-card.goal { background: var(--bpx-accent); border-color: var(--bpx-accent); }
+  .bpx-card.goal { background: var(--bpx-accent-text); border-color: var(--bpx-accent-text); }
   .bpx-card.goal .t { color: #fff; font-size: 1.3rem; }
   .bpx-card.goal .s { color: #fff; border-top-color: rgba(255,255,255,0.45); }
   .bpx-card.goal .s b { color: #fff; }

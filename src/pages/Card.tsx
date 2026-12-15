@@ -411,7 +411,7 @@ const Card = () => {
             <span>
               <span className="jbc-brief-title">Read the Brief</span>
               <span className="jbc-brief-sub">
-                One per practice, 90 seconds each. Pick the one you came for.
+                One per practice, about 2 minutes each. Pick the one you came for.
               </span>
             </span>
             <ArrowRight aria-hidden="true" />

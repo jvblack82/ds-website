@@ -2,8 +2,8 @@
 // Copy master: the Claude Design canvas "DS Framework 2.0", artboards
 // V3Main (page 1: header, cards, loop, places) and V3Inside (page 2: what
 // each card opens). Edit the canvas first, then this file. BriefCulture.tsx
-// reads the phase names and "You get" lines from here; the culture brief PDF
-// generator (scripts/build_culture_brief_pdf.py) keeps its own hand-typed copy.
+// reads the phase names and "You get" lines from here; the culture brief PDFs
+// (scripts/culture-brief/*.html) keep their own hand-typed copy.
 
 export type FrameworkPhaseId = "discover" | "inspire" | "build" | "implement";
 

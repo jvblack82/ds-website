@@ -1,12 +1,16 @@
 import { useEffect } from "react";
 import { Link } from "react-router-dom";
 import { usePageMeta } from "@/hooks/usePageMeta";
-import { FRAMEWORK_PHASES } from "@/data/framework";
+import { FRAMEWORK_PHASES, FRAMEWORK_PLACES, type FrameworkPhaseId } from "@/data/framework";
+import BigPicture from "@/components/BigPicture";
+import EnpsWhy from "@/components/EnpsWhy";
 
 /**
- * The culture half of the Brief pair, at /brief/culture. Deliberately built to
- * the same five-section rhythm and the same 90-second budget as BriefAI.tsx,
- * so the two read as siblings. If one grows, grow the other or neither.
+ * The culture half of the Brief pair, at /brief/culture. Built to the same
+ * rhythm as BriefAI.tsx. Refreshed 15 Dec 2026 (Joe's ask, 11 Dec): the big
+ * picture and the eNPS section made it a 2-minute read, longer than the AI
+ * brief on purpose. Its PDF is the 2-page standard version, printed from
+ * scripts/culture-brief/ (see the README there).
  *
  * Every number here traces to Joe's July 2026 culture CV. The 450-person client
  * is never named.
@@ -88,6 +92,12 @@ const css = `
   .brc-cta-links { margin-top: 1.4rem; font-size: 0.92rem; color: rgba(255,255,255,0.55); }
   .brc-cta-links a { color: var(--brc-caramel); text-decoration: none; }
 
+  .brc-tile .ln { font-size: 0.86rem; color: var(--brc-dark); margin: 0 0 0.55rem; line-height: 1.45; }
+  .brc-tile .yg { font-size: 0.82rem; color: var(--brc-body); margin: auto 0 0; padding-top: 0.55rem; border-top: 1px solid var(--brc-line); line-height: 1.45; }
+  .brc-tile .yg b { color: var(--brc-body); font-weight: 600; }
+  .brc-chips { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1.3rem 0 1.2rem; padding: 0; list-style: none; }
+  .brc-chips li { border: 1.5px solid var(--brc-caramel); border-radius: 999px; padding: 0.35rem 0.95rem; font-size: 0.9rem; font-weight: 600; color: var(--brc-dark); background: var(--brc-white); }
+
   .brc-footer { background: var(--brc-dark); padding: 2rem; text-align: center; border-top: 1px solid rgba(255,255,255,0.08); }
   .brc-footer p { font-size: 0.8rem; color: rgba(255,255,255,0.35); }
   .brc-footer a { color: var(--brc-caramel); text-decoration: none; }
@@ -103,11 +113,20 @@ const css = `
   }
 `;
 
+// One line per phase on what happens in it (the "You get" lines come from
+// the framework data). Same wording as the culture brief PDFs.
+const PHASE_LINES: Record<FrameworkPhaseId, string> = {
+  discover: "Interviews, focus groups and a quarterly survey, read by AI.",
+  inspire: "See what culture really is, and why it matters.",
+  build: "Build what isn't there. Fix what doesn't fit.",
+  implement: "Leaders, then managers, then everyone. Then every quarter.",
+};
+
 const BriefCulture = () => {
   usePageMeta({
     title: "The Dreamscope Brief | Culture",
     description:
-      "Your people already know what's broken and how to fix it. I surface their answers and turn them into how the place runs. A 90-second read.",
+      "Your people already know what's broken and how to fix it. I surface their answers and turn them into how the place runs. A 2-minute read.",
     noindex: true,
   });
 
@@ -130,10 +149,10 @@ const BriefCulture = () => {
           <h1>Your people already know what's broken.</h1>
           <p className="brc-dek">
             They know how to fix it too. Almost nobody asks them in a way that
-            gets a straight answer. I do, and then I turn what they said into
-            how the place actually runs.
+            gets a straight answer. I do. Then I design the behaviors your
+            results depend on, and build them into how the place actually runs.
           </p>
-          <span className="brc-read-time">90-second read</span>
+          <span className="brc-read-time">2-minute read</span>
           <div className="brc-cta-row">
             <a
               className="brc-btn"
@@ -169,10 +188,31 @@ const BriefCulture = () => {
         </div>
       </section>
 
-      {/* 02 THE WORK */}
+      {/* 02 THE BIG PICTURE */}
       <section className="brc-section on-cream">
         <div className="brc-wrap">
-          <div className="brc-snum">02 / The work</div>
+          <div className="brc-snum">02 / The big picture</div>
+          <h2 className="brc-h2">
+            Design the behaviors that deliver the customer experience.
+          </h2>
+          <p className="brc-lead">
+            Everyone agrees on the end of the line: happy, loyal customers. Work
+            backwards from there. Loyalty comes from the experience. The
+            experience comes from how your people behave. Behavior comes from
+            the systems around them, every week.{" "}
+            <strong>
+              The behaviors in the middle are the step most plans skip. That's
+              the step I design.
+            </strong>
+          </p>
+          <BigPicture accent="#B5895A" accentText="#8C6339" />
+        </div>
+      </section>
+
+      {/* 03 THE WORK */}
+      <section className="brc-section on-white">
+        <div className="brc-wrap">
+          <div className="brc-snum">03 / The work</div>
           <h2 className="brc-h2">Culture is how your strategy gets done.</h2>
           <p className="brc-lead">
             Four phases. Start wherever it hurts, or run all four as one
@@ -181,8 +221,9 @@ const BriefCulture = () => {
           </p>
           <div className="brc-grid4">
             {/* Names and "You get" lines come from the framework data, and each
-                tile opens its phase on the /culture map; the PDF generator
-                keeps its own copy of these four tiles. */}
+                tile opens its phase on the /culture map. The culture brief PDFs
+                (scripts/culture-brief/*.html) keep their own copy of these
+                four tiles and of PHASE_LINES. */}
             {FRAMEWORK_PHASES.map((phase) => (
               <Link
                 to={`/culture#${phase.id}`}
@@ -191,7 +232,10 @@ const BriefCulture = () => {
               >
                 <span className="tn">{phase.num}</span>
                 <h3>{phase.name}</h3>
-                <p>{phase.youGet}</p>
+                <p className="ln">{PHASE_LINES[phase.id]}</p>
+                <p className="yg">
+                  <b>You get:</b> {phase.youGet}
+                </p>
               </Link>
             ))}
           </div>
@@ -201,10 +245,10 @@ const BriefCulture = () => {
         </div>
       </section>
 
-      {/* 03 PROOF */}
+      {/* 04 PROOF */}
       <section className="brc-section on-dark">
         <div className="brc-wrap">
-          <div className="brc-snum">03 / Proof</div>
+          <div className="brc-snum">04 / Proof</div>
           <h2 className="brc-h2">Proven on real data, not a slide.</h2>
           <p className="brc-lead">
             I ran the Culture Engine on a 450-person company across 20+
@@ -213,10 +257,10 @@ const BriefCulture = () => {
           </p>
           <div className="brc-stats">
             <div className="brc-stat">
-              <span className="n">5 of 7</span>
+              <span className="n">5 for 5</span>
               <span className="l">
-                leadership departures flagged before they happened, validated in
-                a blind retrospective
+                flight-risk flags validated in a blind retrospective, all 5
+                among the 7 real departures
               </span>
             </div>
             <div className="brc-stat">
@@ -241,19 +285,25 @@ const BriefCulture = () => {
         </div>
       </section>
 
-      {/* 04 THE HONEST PART */}
+      {/* 05 WHERE IT LIVES */}
       <section className="brc-section on-cream">
         <div className="brc-wrap">
-          <div className="brc-snum">04 / The honest part</div>
+          <div className="brc-snum">05 / Where it lives</div>
           <h2 className="brc-h2">Most culture work stops at the poster.</h2>
           <p className="brc-lead">
-            The culture lives in seven places you already run: who you hire, how
-            you onboard, train and meet, what and when you recognize, what you
-            measure and how you decide.{" "}
-            <strong>I'm an operator, so that is where I take it.</strong> At
+            The behaviors live or die in seven places you already run.{" "}
+            <strong>I'm an operator, so that is where I take them.</strong> At
             Pizza 4P's that meant 260+ frontline SOPs folded into one backbone
-            managers train against. Then the same short survey, every quarter.
-            KPIs say whether it works. Your people say why.
+            managers train against.
+          </p>
+          <ul className="brc-chips">
+            {FRAMEWORK_PLACES.map((place) => (
+              <li key={place}>{place}</li>
+            ))}
+          </ul>
+          <p className="brc-lead">
+            Then the same short survey, every quarter. KPIs say whether it
+            works. Your people say why.
           </p>
           <p className="brc-pullout">
             Culture you can point at on a wall isn't culture. It's decor.
@@ -261,10 +311,23 @@ const BriefCulture = () => {
         </div>
       </section>
 
-      {/* 05 THE OPERATOR */}
+      {/* 06 THE ONE QUESTION */}
       <section className="brc-section on-white">
         <div className="brc-wrap">
-          <div className="brc-snum">05 / The operator</div>
+          <div className="brc-snum">06 / The one question</div>
+          <h2 className="brc-h2">Would you recommend working here?</h2>
+          <p className="brc-lead">
+            The survey that runs every quarter is built on the eNPS, and the
+            question matters more than most people think.
+          </p>
+          <EnpsWhy accent="#B5895A" accentText="#8C6339" />
+        </div>
+      </section>
+
+      {/* 07 THE OPERATOR */}
+      <section className="brc-section on-cream">
+        <div className="brc-wrap">
+          <div className="brc-snum">07 / The operator</div>
           <h2 className="brc-h2">20 years running teams, the last ten in Vietnam.</h2>
           <ul className="brc-creds">
             <li className="brc-cred">
@@ -330,7 +393,11 @@ const BriefCulture = () => {
             · Here for the AI side?{" "}
             <Link to="/brief/ai">Read the AI Maestro brief</Link> · Prefer
             paper?{" "}
-            <a href="/Dreamscope_Brief_Culture.pdf">Download as a PDF</a>
+            <a href="/Dreamscope_Brief_Culture.pdf">Download as a PDF</a> ·
+            Want the whole method?{" "}
+            <a href="/Dreamscope_Brief_Culture_Long.pdf">
+              The 5-minute version (PDF)
+            </a>
           </div>
         </div>
       </section>

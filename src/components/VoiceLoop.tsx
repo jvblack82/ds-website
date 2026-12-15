@@ -313,7 +313,7 @@ const VoiceLoop = () => {
               <s>By hand: 2 to 3 months</s>
             </p>
             <p className="vl-now vl-anim" style={pos(NOW, 1.65)}>
-              Now: 2 days
+              Now: same day
             </p>
             <span className="vl-ph vl-anim" style={delay(2.0)} aria-hidden="true" />
 
